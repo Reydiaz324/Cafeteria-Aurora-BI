@@ -1,38 +1,21 @@
-# Cafetería Aurora — Sistema POS & Solución de Inteligencia de Negocios (Power BI)
-
-
+# Cafetería Aurora — Sistema POS, Inteligencia de Negocios (Power BI) & Big Data (Databricks)
 
 ![Estado del Proyecto](https://img.shields.io/badge/Estado-Finalizado-success?style=for-the-badge)
-
-![Tecnologías](https://img.shields.io/badge/Stack-C%23_%7C_SQL_Server_%7C_Power_BI-blue?style=for-the-badge)
-
+![Tecnologías](https://img.shields.io/badge/Stack-SQL_Server_%7C_Azure_SQL_%7C_Power_BI_%7C_Databricks-blue?style=for-the-badge)
 ![Licencia](https://img.shields.io/badge/Licencia-MIT_%2F_Académica-orange?style=for-the-badge)
 
-
-
 > **Proyecto:** Base de Datos Avanzadas y Big Data  
-
 > **NRC:** 26046 | **Período Académico:** 2026-2  
-
 > **Docente:** Victor Isaac Chavez Bardales  
 
-
-
 ---
-
-
 
 ## 📌 Control de Evidencias y Metadatos de Entrega (Capítulo V)
 
 * **URL del Repositorio:** [https://github.com/Reydiaz324/Cafeteria-Aurora-BI](https://github.com/Reydiaz324/Cafeteria-Aurora-BI)
-
 * **Rama Principal:** `main`
-
-* **Etiqueta / Tag de Versión Final:** `v1.0.0`
-
-* **Commit Hash:** `5e2f524`
-
-* **Fecha de Entrega:** 17 de octubre de 2026
+* **Etiqueta / Tag de Versión Final:** `v1.0-final`
+* **Fecha de Entrega:** 26 de noviembre de 2026
 
 
 
@@ -62,11 +45,13 @@
 
 El proyecto **Cafetería Aurora** es una solución integral de ingeniería que articula:
 
-1. **Solución 1 — Sistema Transaccional (OLTP):** Punto de Venta (POS) y control de inventario desarrollado en **C# (Windows Forms / .NET Framework 4.7.2)** con base de datos en **SQL Server** normalizada en 3FN.
+1. **Solución 1 — Sistema Transaccional (OLTP):** Punto de Venta (POS) y control de inventario desarrollado en **C# (Windows Forms / .NET Framework 4.7.2)** y app móvil en Kotlin/Jetpack Compose con base de datos en **SQL Server / Azure SQL Database** normalizada en 3FN.
 
-2. **Solución 2 — Solución de Inteligencia de Negocios (BI):** Data Mart dimensional (**Star Schema / Modelo Estrella**) denominado `Cafeteria_DM`, alimentado por un pipeline ETL automatizado en T-SQL, conectado a un **Dashboard Analítico e Interactivo en Power BI**.
+2. **Solución 2 — Solución de Inteligencia de Negocios (BI):** Data Mart dimensional (**Star Schema / Modelo Estrella**) denominado `Cafeteria_DM`, alimentado por un pipeline ETL automatizado en T-SQL (`sql/V3_DATA_MART_ETL.sql` y `sql/AZURE_CAFETERIA_DM_ETL.sql`), conectado a un **Dashboard Analítico e Interactivo en Power BI**.
 
-3. **Módulo de Seguridad y Auditoría:** Autenticación por roles con hash SHA2-256, usuario con permisos DDL restringidos y trigger de auditoría DDL a nivel de base de datos.
+3. **Solución 3 — Solución Big Data (Databricks + Apache Spark):** Pipeline en **PySpark** sobre **Unity Catalog Volumes** y **Delta Lake** bajo arquitectura **Medallion** (capas Bronze, Silver y Gold) con dashboard analítico en Databricks, consultas en **Genie** y evaluación de **10 experimentos individuales (`BI-01` a `BI-05` y `BD-01` a `BD-05`)**.
+
+4. **Módulo de Seguridad y Auditoría:** Autenticación por roles con hash SHA2-256, usuario con permisos DDL restringidos (`usr_desarrollador` / `usr_app_cafeteria`) y trigger de auditoría DDL a nivel de base de datos.
 
 
 
@@ -179,14 +164,19 @@ Para reproducir ambas soluciones y el experimento, se requiere el siguiente ento
 │   └── README_APP_MOVIL.md     # Guía de instalación y credenciales de prueba
 
 ├── powerbi/                    # SOLUCIÓN 2: Inteligencia de Negocios y Tablero Analítico
+│   └── Cafeteria_Aurora_Dashboard.pbix # Dashboard interactivo (Ticket Promedio corregido con id_pedido_original)
 
-│   └── Cafeteria_Aurora_Dashboard.pbix # Dashboard interactivo con 14 visualizaciones y KPIs
+├── databricks/                 # SOLUCIÓN 3: Notebooks PySpark (Databricks Medallion & Experimentos)
+│   ├── 01_Carga_Datos_Cafeteria        # Ingesta de 8 CSV desde Unity Catalog, EDA y capa Bronze
+│   ├── 02_Limpieza_Silver_Gold         # Reglas de calidad Silver, tablas Gold y conciliación con BI
+│   └── 03_Experimentos_BigData         # Experimentos BD-01 a BD-05 (escalabilidad, Delta, esquema, Z-ORDER)
 
 ├── sql/                        # SCRIPTS DE BASE DE DATOS Y PIPELINE ETL (PRIORIZADOS)
 │   ├── CAFETERIA_SCRIPT_OLTP.sql      # [PRIORIDAD] Esquema transaccional OLTP (BD_Cafeteria)
 │   ├── Cafeteria_DM_SQLServer2022.sql # [PRIORIDAD] Modelo Estrella analítico (Cafeteria_DM)
 │   ├── ETL_PROCESO_ALMACENADO.sql     # [PRIORIDAD] Procedimiento usp_ETL_CargaCompleta con validaciones
-│   ├── POBLAR_DATASET_MASIVO.sql      # Dataset de 4,300 clientes y 9,357 ventas históricas
+│   ├── AZURE_CAFETERIA_DM_ETL.sql     # Despliegue Data Mart y Elastic Query ETL en Azure SQL Database
+│   ├── POBLAR_DATASET_MASIVO.sql      # Dataset de 4,300 clientes, 5,500 pedidos y 9,357 líneas históricas
 │   ├── BD_CAFETERIA.sql               # Script base transaccional alternativo
 │   ├── V2_ROLES_USUARIOS.sql          # Gestión de roles, usuarios con hash SHA2-256 y SP de Login
 │   ├── V3_DATA_MART_ETL.sql           # Pipeline ETL T-SQL complementario
@@ -279,29 +269,17 @@ El objetivo del experimento es evaluar la transformación de datos operacionales
 3. Validar el resultado del experimento ejecutando una consulta analítica en `Cafeteria_DM`:
 
    ```sql
-
    USE Cafeteria_DM
-
    SELECT 
-
        p.nombre_producto,
-
-       t.mes_nombre,
-
-       SUM(f.cantidad_unidades) AS total_unidades,
-
+       t.nombre_mes,
+       SUM(f.cantidad) AS total_unidades,
        SUM(f.monto_total) AS total_ingresos
-
    FROM Fact_Ventas f
-
-   INNER JOIN Dim_Producto p ON f.id_producto = p.id_producto
-
-   INNER JOIN Dim_Tiempo t ON f.id_tiempo = t.id_tiempo
-
-   GROUP BY p.nombre_producto, t.mes_nombre
-
+   INNER JOIN Dim_Producto p ON f.id_producto_sk = p.id_producto_sk
+   INNER JOIN Dim_Tiempo t ON f.id_tiempo_sk = t.id_tiempo_sk
+   GROUP BY p.nombre_producto, t.nombre_mes
    ORDER BY total_ingresos DESC
-
    ```
 
 
@@ -328,12 +306,9 @@ El objetivo del experimento es evaluar la transformación de datos operacionales
 
 5. Visualizar las métricas clave:
 
-   * **Ingresos Totales (S/.):** `SUM(Fact_Ventas[monto_total])`
-
-   * **Ticket Promedio:** `DIVIDE([Ingresos Totales], DISTINCTCOUNT(Fact_Ventas[id_pedido]))`
-
-   * **Unidades Vendidas:** `SUM(Fact_Ventas[cantidad_unidades])`
-
+   * **Ingresos Totales (S/):** `SUM(Fact_Ventas[monto_total])`
+   * **Ticket Promedio:** `DIVIDE([Ingresos Totales], DISTINCTCOUNT(Fact_Ventas[id_pedido_original]))`
+   * **Unidades Vendidas:** `SUM(Fact_Ventas[cantidad])`
    * **Ventas por Turno:** Comparación de ingresos entre Mañana y Tarde.
 
 
@@ -376,19 +351,15 @@ El objetivo del experimento es evaluar la transformación de datos operacionales
 
 * **Tabla de Hechos:**
 
-  * `Fact_Ventas`: Almacena métricas cuantitativas (`monto_total`, `cantidad_unidades`, `precio_unitario`, `id_pedido`).
+  * `Fact_Ventas`: Almacena métricas cuantitativas (`monto_total`, `cantidad`), la dimensión degenerada `id_pedido_original` y las claves subrogadas (`id_tiempo_sk`, `id_producto_sk`, `id_empleado_sk`, `id_cliente_sk`, `id_metodo_pago_sk`).
 
 * **Dimensiones:**
 
-  * `Dim_Tiempo`: Año, mes, trimestre, día de la semana y flag de fin de semana.
-
-  * `Dim_Producto`: Nombre, categoría desnormalizada y precio base.
-
-  * `Dim_Empleado`: Nombre del barista/encargado y turno asignado (Mañana/Tarde).
-
-  * `Dim_Cliente`: Tipo y segmentación del cliente (General / Frecuente).
-
-  * `Dim_MetodoPago`: Clasificación por método de pago (Efectivo, Yape/Plin, Tarjeta).
+  * `Dim_Tiempo`: Fecha, año, mes, nombre de mes, día y día de la semana (`id_tiempo_sk` en formato `AAAAMMDD`).
+  * `Dim_Producto`: Nombre, categoría desnormalizada y precio de lista (`precio_unitario`).
+  * `Dim_Empleado`: Nombre del barista/encargado, cargo y turno asignado (Mañana/Tarde).
+  * `Dim_Cliente`: Nombre completo y teléfono (`'Sin teléfono'` ante nulos).
+  * `Dim_MetodoPago`: Clasificación por método de pago (`Yape`, `Plin`, `Tarjeta Débito`, `Tarjeta Crédito`, `Efectivo`).
 
 
 
