@@ -1,0 +1,48 @@
+VALIDACIÓN DE KPIs EN DATA MART (Cafeteria_DM - SQL Server local)
+Fecha de validación: 2026-11-26
+========================================================================
+
+ingresos_totales                         unidades_vendidas lineas_detalle total_pedidos ticket_promedio_pedido
+---------------------------------------- ----------------- -------------- ------------- ----------------------
+                               131572.50             12110           9357          5500                  23.92
+anio        mes         nombre_mes           ventas_soles                             pedidos    
+----------- ----------- -------------------- ---------------------------------------- -----------
+       2026           1 January                                              12518.50         529
+       2026           2 February                                             12412.50         523
+       2026           3 March                                                13466.50         579
+       2026           4 April                                                13419.50         571
+       2026           5 May                                                  14606.50         583
+       2026           6 June                                                 13274.00         552
+       2026           7 July                                                 13980.50         574
+       2026           8 August                                               14478.50         619
+       2026           9 September                                            14017.50         592
+       2026          10 October                                               9398.50         378
+categoria                                                                        ventas_soles                             unidades   
+-------------------------------------------------------------------------------- ---------------------------------------- -----------
+Frappuccinos                                                                                                     44964.50        3290
+Postres                                                                                                          30682.50        3919
+Lattes/Cappuccino                                                                                                28565.00        2719
+Panaderia                                                                                                        27360.50        2182
+nombre_producto                                                                                      unidades    ventas_soles                            
+---------------------------------------------------------------------------------------------------- ----------- ----------------------------------------
+Caramelo Frapuccino                                                                                          622                                  8708.00
+Espresso 2                                                                                                   613                                  4904.00
+Croissants                                                                                                   610                                  5490.00
+Brownies                                                                                                     586                                  4981.00
+Triple                                                                                                       583                                  4955.50
+Mocha Frapuccino                                                                                             567                                  7371.00
+Muffins de manzana                                                                                           562                                  3934.00
+Panino Vesubio                                                                                               559                                  7826.00
+Mocha                                                                                                        551                                  7163.00
+Cheesecake                                                                                                   550                                  6875.00
+metodo_pago                              ventas_soles                             pedidos     porcentaje
+---------------------------------------- ---------------------------------------- ----------- ----------
+Yape                                                                     52689.50        2201      40.05
+Plin                                                                     26421.50        1100      20.08
+Tarjeta Débito                                                          25012.50        1071      19.01
+Tarjeta Crédito                                                         14098.00         569      10.72
+Efectivo                                                                 13351.00         559      10.15
+turno                          ventas_soles                             pedidos     empleados  
+------------------------------ ---------------------------------------- ----------- -----------
+Mañana                                                        84613.00        3558           3
+Tarde                                                          46959.50        1942           2

@@ -171,6 +171,26 @@ Para reproducir ambas soluciones y el experimento, se requiere el siguiente ento
 │   ├── 02_Limpieza_Silver_Gold         # Reglas de calidad Silver, tablas Gold y conciliación con BI
 │   └── 03_Experimentos_BigData         # Experimentos BD-01 a BD-05 (escalabilidad, Delta, esquema, Z-ORDER)
 
+├── evidencias/                 # TODAS LAS EVIDENCIAS DEL PROYECTO (Capturas, Benchmarks y Logs)
+│   ├── README.md               # Índice maestro de evidencias (E-01 a E-21)
+│   ├── 01_bi_arquitectura_etl/ # Tablas OLTP, modelo estrella, arquitectura, Job Agent, ETL y Power BI
+│   ├── 02_experimentos_bi/     # Capturas de experimentos BI-01 a BI-05 en SSMS
+│   ├── 03_big_data_databricks/ # Arquitectura, EDA PySpark, Medallion (Bronze/Silver/Gold), AI/BI y Genie
+│   ├── 04_experimentos_big_data/ # Capturas de experimentos BD-01 a BD-05 y tabla consolidada
+│   └── 05_logs_y_validaciones/ # Salida real de KPIs en Cafeteria_DM y matriz de conciliación
+
+├── datos/                      # DATASET DIMENSIONAL LIMPIO EN CSV (Cafeteria_DM)
+│   ├── README.md               # Ficha técnica y declaración ética de datos sintéticos
+│   ├── Fact_Ventas.csv         # 9,357 líneas de venta (S/ 131,572.50; 5,500 pedidos)
+│   ├── Dim_Cliente.csv         # 4,300 clientes sintéticos
+│   ├── Dim_Producto.csv        # 22 productos desnormalizados con categoría
+│   ├── Dim_Empleado.csv        # 5 empleados (sin DNI ni sueldo)
+│   ├── Dim_MetodoPago.csv      # 5 métodos de pago normalizados
+│   └── Dim_Tiempo.csv          # 289 fechas operativas (Ene–Oct 2026)
+
+├── docs/                       # DOCUMENTACIÓN FINAL
+│   └── Informe_Proyecto_Final_Cafeteria_Aurora_FINAL.docx
+
 ├── sql/                        # SCRIPTS DE BASE DE DATOS Y PIPELINE ETL (PRIORIZADOS)
 │   ├── CAFETERIA_SCRIPT_OLTP.sql      # [PRIORIDAD] Esquema transaccional OLTP (BD_Cafeteria)
 │   ├── Cafeteria_DM_SQLServer2022.sql # [PRIORIDAD] Modelo Estrella analítico (Cafeteria_DM)

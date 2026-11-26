@@ -1,0 +1,23 @@
+id_producto_sk,id_producto_bk,nombre_producto,categoria,precio_unitario
+67,1,Latte,Lattes/Cappuccino,12.00
+68,2,Cappuccino,Lattes/Cappuccino,11.50
+69,3,Mocha,Lattes/Cappuccino,13.00
+70,4,Mocha Frapuccino,Frappuccinos,13.00
+71,5,Espresso,Lattes/Cappuccino,8.00
+72,6,Espresso 2,Lattes/Cappuccino,8.00
+73,7,Cold Brew,Frappuccinos,13.50
+74,8,Muffins de naranja,Postres,7.00
+75,9,Brownies,Postres,8.50
+76,10,Cheesecake,Postres,12.50
+77,11,Croissants,Postres,9.00
+78,12,Muffins de manzana,Postres,7.00
+79,13,Panino Vesubio,Panaderia,14.00
+80,14,Chicken Panino,Panaderia,13.50
+81,15,Chicken Ciabatta,Panaderia,14.50
+82,16,Triple,Panaderia,8.50
+83,17,Galleta de chocolate,Postres,5.00
+84,18,Galleta de chispas de chocolate,Postres,5.50
+85,19,Vainilla Frapuccino,Frappuccinos,13.50
+86,20,Caramelo Frapuccino,Frappuccinos,14.00
+87,21,Fresa Frapuccino,Frappuccinos,13.50
+88,22,Chocolate Blanco Frapuccino,Frappuccinos,14.50

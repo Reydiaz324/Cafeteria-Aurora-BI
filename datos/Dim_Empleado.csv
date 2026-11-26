@@ -1,0 +1,6 @@
+id_empleado_sk,id_empleado_bk,nombre_completo,cargo,turno
+16,1,Mariana Vega,Encargado,Mañana
+17,2,Jose Castillo,Barista,Mañana
+18,3,Paola Mendoza,Barista,Mañana
+19,4,Ruben Flores,Barista,Tarde
+20,5,Elena Paredes,Barista,Tarde
