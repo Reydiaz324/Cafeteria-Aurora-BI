@@ -1,0 +1,6 @@
+id_empleado,nombres,apellidos,dni,cargo,tipo_contrato,sueldo,turno,fecha_ingreso,estado
+1,Encargado,Local 01,00000001,Encargado,Full Time,2000.00,Mañana,2025-01-10,Activo
+2,Barista,Turno Mañana,00000002,Barista,Full Time,1200.00,Mañana,2025-02-15,Activo
+3,Barista,Turno Tarde,00000003,Barista,Part Time,550.00,Tarde,2025-03-01,Activo
+4,Barista,Rotativo 01,00000004,Barista,Full Time,1200.00,Mañana,2025-01-22,Activo
+5,Barista,Rotativo 02,00000005,Barista,Part Time,550.00,Tarde,2025-04-05,Activo

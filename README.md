@@ -166,11 +166,16 @@ Para reproducir ambas soluciones y el experimento, se requiere el siguiente ento
 ├── powerbi/                    # SOLUCIÓN 2: Inteligencia de Negocios y Tablero Analítico
 │   └── Cafeteria_Aurora_Dashboard.pbix # Dashboard interactivo (Ticket Promedio corregido con id_pedido_original)
 
-├── databricks/                 # SOLUCIÓN 3: Notebooks PySpark (Databricks Medallion & Experimentos)
-│   ├── 01_Carga_Datos_Cafeteria        # Ingesta de 8 CSV desde Unity Catalog, EDA y capa Bronze
-│   ├── 02_Limpieza_Silver_Gold         # Reglas de calidad Silver, tablas Gold y conciliación con BI
-│   └── 03_Experimentos_BigData         # Experimentos BD-01 a BD-05 (escalabilidad, Delta, esquema, Z-ORDER)
-
+├── databricks/                 # SOLUCIÓN 3: Notebooks PySpark (Databricks Medallion & CSVs fuente)
+│   ├── README.md               # Guía de los artefactos Big Data y enlace a experimentos
+│   ├── 01_Carga_Datos_Cafeteria 2026.ipynb # Ingesta, EDA, limpieza, Medallion (Bronze/Silver/Gold) y gráficos
+│   └── Big_Data_Cafeteria/     # 8 archivos CSV operacionales cargados a Unity Catalog Volumes
+│
+├── experimentos/               # CARPETA DE EXPERIMENTOS SEPARADA POR ENFOQUE (BI vs. Big Data)
+│   ├── README.md               # Índice maestro de experimentos BI y Big Data
+│   ├── bi/                     # Scripts SQL (EXP-BI-01 a EXP-BI-05) y guía ejecutable en SSMS
+│   └── big_data/               # Notebook EXP-BD-1-5.ipynb (EXP-BD-01 a EXP-BD-05) y guía de pruebas
+│
 ├── evidencias/                 # TODAS LAS EVIDENCIAS DEL PROYECTO (Capturas, Benchmarks y Logs)
 │   ├── README.md               # Índice maestro de evidencias (E-01 a E-21)
 │   ├── 01_bi_arquitectura_etl/ # Tablas OLTP, modelo estrella, arquitectura, Job Agent, ETL y Power BI
