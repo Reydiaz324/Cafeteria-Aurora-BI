@@ -1,15 +1,15 @@
 # Carpeta de Evidencias — Proyecto Cafetería Aurora
 
-Registro consolidado de las **45 capturas técnicas** y **logs de validación** correspondientes al desarrollo, despliegue, pruebas y los **10 experimentos** (5 de BI en SQL Server/Power BI + 5 de Big Data en Databricks/Delta Lake + conciliación integral `EXP-03`).
+Registro consolidado de las **capturas técnicas** y **logs de validación** correspondientes al desarrollo, despliegue, pruebas y experimentos (`EXP-BI-01` a `EXP-BI-05` en SQL Server/Power BI, `EXP-BD-01` a `EXP-BD-05` en Databricks/Delta Lake y conciliación `EXP-03`).
 
 ## Estructura
 
 | Carpeta | Contenido | Archivos |
 | :--- | :--- | :---: |
 | `01_bi_arquitectura_etl/` | Tablas OLTP, modelo estrella, arquitectura, Job SQL Agent, ETL, pruebas y dashboard Power BI | 14 PNG |
-| `02_experimentos_bi/` | Evidencias experimentales `BI-01` a `BI-05` en SQL Server / SSMS | 9 PNG |
+| `02_experimentos_bi/` | Evidencias experimentales `EXP-BI-01` a `EXP-BI-05` en SQL Server (`E23`–`E27` + cero duplicados) e índice propio | 26 PNG + `README.md` |
 | `03_big_data_databricks/` | Arquitectura 4 capas, EDA PySpark, capas Medallion (Bronze/Silver/Gold), Dashboard AI/BI y Genie | 14 PNG |
-| `04_experimentos_big_data/` | Evidencias experimentales `BD-01` a `BD-05` y resumen consolidado en Databricks | 7 PNG |
+| `04_experimentos_big_data/` | Evidencias experimentales `EXP-BD-01` a `EXP-BD-05` en Databricks (`E18`–`E22`) e índice propio | 9 PNG + `README.md` |
 | `05_logs_y_validaciones/` | Salida real de KPIs en `Cafeteria_DM` y matriz de conciliación entre plataformas | 2 archivos |
 
 ## Índice Completo de Evidencias
@@ -31,15 +31,13 @@ Registro consolidado de las **45 capturas técnicas** y **logs de validación** 
 - [`E14_dashboard_PowerBI_turno_tarde.png`](./01_bi_arquitectura_etl/E14_dashboard_PowerBI_turno_tarde.png)
 
 ### `02_experimentos_bi/`
-- [`BI01_tiempos_OLTP_vs_DataMart.png`](./02_experimentos_bi/BI01_tiempos_OLTP_vs_DataMart.png)
-- [`BI01_lecturas_logicas_STATISTICS_IO_TIME.png`](./02_experimentos_bi/BI01_lecturas_logicas_STATISTICS_IO_TIME.png)
-- [`BI02_escalabilidad_ETL_y_consultas_x1_a_x50.png`](./02_experimentos_bi/BI02_escalabilidad_ETL_y_consultas_x1_a_x50.png)
-- [`BI03_indices_PK_vs_FK_vs_Columnstore.png`](./02_experimentos_bi/BI03_indices_PK_vs_FK_vs_Columnstore.png)
-- [`BI04_carga_completa_vs_incremental.png`](./02_experimentos_bi/BI04_carga_completa_vs_incremental.png)
-- [`BI05_defectos_inyectados_staging.png`](./02_experimentos_bi/BI05_defectos_inyectados_staging.png)
-- [`BI05_resumen_ETL_con_reglas_calidad.png`](./02_experimentos_bi/BI05_resumen_ETL_con_reglas_calidad.png)
-- [`BI05_filas_rechazadas_ETL_RECHAZADOS_EXP.png`](./02_experimentos_bi/BI05_filas_rechazadas_ETL_RECHAZADOS_EXP.png)
+Índice detallado en [`02_experimentos_bi/README.md`](./02_experimentos_bi/README.md):
 - [`BI05_validacion_cero_duplicados_Fact_Ventas.png`](./02_experimentos_bi/BI05_validacion_cero_duplicados_Fact_Ventas.png)
+- `E23` (`EXP-BI-01` — 100K, 1M acumulado y memoria): [`E23_BI01_1_carga_inicial_DataMart.png`](./02_experimentos_bi/E23_BI01_1_carga_inicial_DataMart.png) … [`E23_BI01_10_ETL_monitoreado_tiempo.png`](./02_experimentos_bi/E23_BI01_10_ETL_monitoreado_tiempo.png) (10 capturas)
+- `E24` (`EXP-BI-02` — OLTP vs. OLAP): [`E24_BI02_1_primera_medicion_OLTP_vs_OLAP.png`](./02_experimentos_bi/E24_BI02_1_primera_medicion_OLTP_vs_OLAP.png), [`E24_BI02_2_30_mediciones_resumen.png`](./02_experimentos_bi/E24_BI02_2_30_mediciones_resumen.png)
+- `E25` (`EXP-BI-03` — ETL 1,109,357 filas): [`E25_BI03_1_resumen_carga_ETL.png`](./02_experimentos_bi/E25_BI03_1_resumen_carga_ETL.png), [`E25_BI03_2_tiempo_y_rendimiento.png`](./02_experimentos_bi/E25_BI03_2_tiempo_y_rendimiento.png), [`E25_BI03_3_consistencia_OLTP_OLAP.png`](./02_experimentos_bi/E25_BI03_3_consistencia_OLTP_OLAP.png)
+- `E26` (`EXP-BI-04` — Índices no agrupados): [`E26_BI04_1_mediciones_antes_despues.png`](./02_experimentos_bi/E26_BI04_1_mediciones_antes_despues.png), [`E26_BI04_2_comparacion_porcentual.png`](./02_experimentos_bi/E26_BI04_2_comparacion_porcentual.png), [`E26_BI04_3_indices_creados.png`](./02_experimentos_bi/E26_BI04_3_indices_creados.png)
+- `E27` (`EXP-BI-05` — Filtro directo vs. `ISNULL`): [`E27_BI05_1_indice_Fact_Ventas.png`](./02_experimentos_bi/E27_BI05_1_indice_Fact_Ventas.png) … [`E27_BI05_7_finalizacion.png`](./02_experimentos_bi/E27_BI05_7_finalizacion.png) (7 capturas)
 
 ### `03_big_data_databricks/`
 - [`BD_arquitectura_4_capas_Databricks.png`](./03_big_data_databricks/BD_arquitectura_4_capas_Databricks.png)
@@ -58,13 +56,16 @@ Registro consolidado de las **45 capturas técnicas** y **logs de validación** 
 - [`E20_genie_ventas_por_turno.png`](./03_big_data_databricks/E20_genie_ventas_por_turno.png)
 
 ### `04_experimentos_big_data/`
-- [`BD01_escalabilidad_volumen_x1_a_x100.png`](./04_experimentos_big_data/BD01_escalabilidad_volumen_x1_a_x100.png)
-- [`BD02_formato_CSV_vs_Delta.png`](./04_experimentos_big_data/BD02_formato_CSV_vs_Delta.png)
-- [`BD03_inferSchema_vs_esquema_explicito.png`](./04_experimentos_big_data/BD03_inferSchema_vs_esquema_explicito.png)
-- [`BD04_particionamiento_vs_ZORDER.png`](./04_experimentos_big_data/BD04_particionamiento_vs_ZORDER.png)
-- [`BD05_defectos_inyectados_Spark.png`](./04_experimentos_big_data/BD05_defectos_inyectados_Spark.png)
-- [`BD05_resultados_sin_reglas_vs_Silver.png`](./04_experimentos_big_data/BD05_resultados_sin_reglas_vs_Silver.png)
-- [`BD_resumen_consolidado_BD01_a_BD05.png`](./04_experimentos_big_data/BD_resumen_consolidado_BD01_a_BD05.png)
+Índice detallado en [`04_experimentos_big_data/README.md`](./04_experimentos_big_data/README.md):
+- [`E18_BD01_escalabilidad_1x_a_100x.png`](./04_experimentos_big_data/E18_BD01_escalabilidad_1x_a_100x.png)
+- [`E19_BD02_CSV_vs_Delta_Bronze_Gold.png`](./04_experimentos_big_data/E19_BD02_CSV_vs_Delta_Bronze_Gold.png)
+- [`E20_BD03_1_describe_antes_limpieza.png`](./04_experimentos_big_data/E20_BD03_1_describe_antes_limpieza.png)
+- [`E20_BD03_2_describe_despues_limpieza.png`](./04_experimentos_big_data/E20_BD03_2_describe_despues_limpieza.png)
+- [`E20_BD03_3_filas_validas_y_defectos.png`](./04_experimentos_big_data/E20_BD03_3_filas_validas_y_defectos.png)
+- [`E20_BD03_4_defectos_eliminados_ingresos.png`](./04_experimentos_big_data/E20_BD03_4_defectos_eliminados_ingresos.png)
+- [`E21_BD04_join_sin_optimizar_vs_optimizado.png`](./04_experimentos_big_data/E21_BD04_join_sin_optimizar_vs_optimizado.png)
+- [`E22_BD05_1_DataFrame_vs_SparkSQL.png`](./04_experimentos_big_data/E22_BD05_1_DataFrame_vs_SparkSQL.png)
+- [`E22_BD05_2_conciliacion_KPIs.png`](./04_experimentos_big_data/E22_BD05_2_conciliacion_KPIs.png)
 
 ### `05_logs_y_validaciones/`
 - [`validacion_kpis_Cafeteria_DM.txt`](./05_logs_y_validaciones/validacion_kpis_Cafeteria_DM.txt)

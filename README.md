@@ -173,15 +173,15 @@ Para reproducir ambas soluciones y el experimento, se requiere el siguiente ento
 │
 ├── experimentos/               # CARPETA DE EXPERIMENTOS SEPARADA POR ENFOQUE (BI vs. Big Data)
 │   ├── README.md               # Índice maestro de experimentos BI y Big Data
-│   ├── bi/                     # Scripts SQL (EXP-BI-01 a EXP-BI-05) y guía ejecutable en SSMS
+│   ├── bi/                     # Scripts de ampliación (100K/1M) y evaluación (EXP-BI-01 a EXP-BI-05)
 │   └── big_data/               # Notebook EXP-BD-1-5.ipynb (EXP-BD-01 a EXP-BD-05) y guía de pruebas
 │
 ├── evidencias/                 # TODAS LAS EVIDENCIAS DEL PROYECTO (Capturas, Benchmarks y Logs)
-│   ├── README.md               # Índice maestro de evidencias (E-01 a E-21)
+│   ├── README.md               # Índice maestro de evidencias (E-01 a E-27)
 │   ├── 01_bi_arquitectura_etl/ # Tablas OLTP, modelo estrella, arquitectura, Job Agent, ETL y Power BI
-│   ├── 02_experimentos_bi/     # Capturas de experimentos BI-01 a BI-05 en SSMS
+│   ├── 02_experimentos_bi/     # Capturas de experimentos EXP-BI-01 a EXP-BI-05 en SSMS (E23–E27)
 │   ├── 03_big_data_databricks/ # Arquitectura, EDA PySpark, Medallion (Bronze/Silver/Gold), AI/BI y Genie
-│   ├── 04_experimentos_big_data/ # Capturas de experimentos BD-01 a BD-05 y tabla consolidada
+│   ├── 04_experimentos_big_data/ # Capturas de experimentos EXP-BD-01 a EXP-BD-05 (E18–E22)
 │   └── 05_logs_y_validaciones/ # Salida real de KPIs en Cafeteria_DM y matriz de conciliación
 
 ├── datos/                      # DATASET DIMENSIONAL LIMPIO EN CSV (Cafeteria_DM)
@@ -196,8 +196,7 @@ Para reproducir ambas soluciones y el experimento, se requiere el siguiente ento
 ├── docs/                       # DOCUMENTACIÓN FINAL Y MANUALES DE REPLICACIÓN
 │   ├── Informe_Proyecto_Final_Cafeteria_Aurora_FINAL.docx          # Informe final completo del proyecto
 │   ├── 01_Manual_Replicacion_BI_Cafeteria_Aurora.docx            # Guía paso a paso: SQL Server, ETL, Power BI, Azure SQL y POS
-│   ├── 02_Manual_Replicacion_BigData_Cafeteria_Aurora.docx       # Guía paso a paso: Databricks, PySpark, Medallion, AI/BI y Genie
-│   └── 03_Manual_Replicacion_Experimentos_Cafeteria_Aurora.docx  # Guía paso a paso: Experimentos BI-01–05, EXP-03 y BD-01–05
+│   └── 02_Manual_Replicacion_BigData_Cafeteria_Aurora.docx       # Guía paso a paso: Databricks, PySpark, Medallion, AI/BI y Genie
 
 ├── sql/                        # SCRIPTS DE BASE DE DATOS Y PIPELINE ETL (PRIORIZADOS)
 │   ├── CAFETERIA_SCRIPT_OLTP.sql      # [PRIORIDAD] Esquema transaccional OLTP (BD_Cafeteria)
