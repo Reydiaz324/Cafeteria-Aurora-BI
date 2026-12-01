@@ -193,11 +193,15 @@ Para reproducir ambas soluciones y el experimento, se requiere el siguiente ento
 │   ├── Dim_MetodoPago.csv      # 5 métodos de pago normalizados
 │   └── Dim_Tiempo.csv          # 289 fechas operativas (Ene–Oct 2026)
 
-├── docs/                       # DOCUMENTACIÓN FINAL Y MANUALES DE REPLICACIÓN
+├── docs/                       # DOCUMENTACIÓN FINAL, COMPETENCIAS Y MANUALES DE REPLICACIÓN
 │   ├── Informe_Proyecto_Final_Cafeteria_Aurora_FINAL.docx          # Informe final completo del proyecto (Word)
 │   ├── Informe_Proyecto_Final_Cafeteria_Aurora_FINAL.pdf           # Informe final completo del proyecto (PDF - 152 págs.)
-│   ├── 01_Manual_Replicacion_BI_Cafeteria_Aurora.docx            # Guía paso a paso: SQL Server, ETL, Power BI, Azure SQL y POS
-│   └── 02_Manual_Replicacion_BigData_Cafeteria_Aurora.docx       # Guía paso a paso: Databricks, PySpark, Medallion, AI/BI y Genie
+│   ├── EF_Informe_Medicion_BASAV__.docx                            # Informe de Medición de Competencias RE6 — Grupo 7 (Word)
+│   ├── EF_Informe_Medicion_BASAV__.pdf                             # Informe de Medición de Competencias RE6 — Grupo 7 (PDF - 3 págs.)
+│   ├── Guia_Explicativa_Integral_Cafeteria_Aurora.docx             # Guía explicativa integral del proyecto con estilo UPN (Word)
+│   ├── Guia_Explicativa_Integral_Cafeteria_Aurora.pdf              # Guía explicativa integral del proyecto con estilo UPN (PDF - 16 págs.)
+│   ├── 01_Manual_Replicacion_BI_Cafeteria_Aurora.docx              # Guía paso a paso: SQL Server, ETL, Power BI, Azure SQL y POS
+│   └── 02_Manual_Replicacion_BigData_Cafeteria_Aurora.docx         # Guía paso a paso: Databricks, PySpark, Medallion, AI/BI y Genie
 
 ├── sql/                        # SCRIPTS DE BASE DE DATOS Y PIPELINE ETL (PRIORIZADOS)
 │   ├── CAFETERIA_SCRIPT_OLTP.sql      # [PRIORIDAD] Esquema transaccional OLTP (BD_Cafeteria)
